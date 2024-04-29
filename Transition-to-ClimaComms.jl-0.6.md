@@ -34,14 +34,6 @@ As mentioned, one of the main reasons to move CUDA and MPI to extensions is to r
 
 `ClimaComms` now offers a macro, `ClimaComms.@import_required_backends` to help with loading the required pacakges. `ClimaComms.@import_required_backends` reads the environment variables `CLIMACOMMS_CONTEXT` and `CLIMACOMMS_DEVICE` and determines if `CUDA.jl`/`MPI.jl` have to be loaded or not. If something has to be loaded, the macro will try to do so. `CUDA.jl` and `MPI.jl` have to be in the environment to be loaded.
 
-> :warning: **IMPORTANT**: The macro `ClimaComms.@import_required_backends` should only be called in driver scripts (e.g. in `tests`). Make sure you know what you are doing if you are adding it to a file in `/src`. 
+> :warning: **IMPORTANT**: The macro `ClimaComms.@import_required_backends` should only be called in driver scripts (e.g. in `tests`). Make sure you know what you are doing if you are adding it to a file in `/src`.
 
-Make sure you remove direct dependencies on `CUDA` and `MPI` from checked `Manifest.toml` files and add instruction to warn your users that they should obtain `CUDA.jl` and `MPI.jl` independently. For buildkite, you can do something like:
-```diff
--    - "julia --project=test -e 'using Pkg; Pkg.develop(;path=\".\"); Pkg.instantiate(;verbose=true); Pkg.precompile(;strict=true)'"
-+    - "julia --project=test -e 'using Pkg; Pkg.develop(;path=\".\"); Pkg.add(\"CUDA\"); Pkg.add(\"MPI\"); Pkg.instantiate(;verbose=true); Pkg.precompile(;strict=true)'"
-```
-
-
-
-
+Make sure you remove direct dependencies on `CUDA` and `MPI` from the checked `Manifest.toml` files and add instruction to warn your users that they should obtain `CUDA.jl` and `MPI.jl` independently. For buildkite, we recommend you consolidate all your enviornments in a single `.buildkite` environment that contains everything and is used everywhere. See, for example, this [ClimaCore PR](https://github.com/CliMA/ClimaCore.jl/pull/1696).
