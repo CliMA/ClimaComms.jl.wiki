@@ -38,4 +38,4 @@ As mentioned, one of the main reasons to move CUDA and MPI to extensions is to r
 
 Make sure you remove direct dependencies on `CUDA` and `MPI` from the checked `Manifest.toml` files and add instruction to warn your users that they should obtain `CUDA.jl` and `MPI.jl` independently. 
 
-For buildkite, a good strategy might be to consolidate all the environments, as in this [ClimaCore PR](https://github.com/CliMA/ClimaCore.jl/pull/1696), but ask in [#software-team](https://climate-machine.slack.com/archives/C06V1UC0W3W) if you complex/diverse environments in your project.
+For buildkite, a good strategy might be to consolidate all the environments, as in this [ClimaCore PR](https://github.com/CliMA/ClimaCore.jl/pull/1696), but ask in the #software-team slack channel if you complex/diverse environments in your project.
