@@ -36,4 +36,6 @@ As mentioned, one of the main reasons to move CUDA and MPI to extensions is to r
 
 > :warning: **IMPORTANT**: The macro `ClimaComms.@import_required_backends` should only be called in driver scripts (e.g. in `tests`). Make sure you know what you are doing if you are adding it to a file in `/src`.
 
-Make sure you remove direct dependencies on `CUDA` and `MPI` from the checked `Manifest.toml` files and add instruction to warn your users that they should obtain `CUDA.jl` and `MPI.jl` independently. For buildkite, we recommend you consolidate all your enviornments in a single `.buildkite` environment that contains everything and is used everywhere. See, for example, this [ClimaCore PR](https://github.com/CliMA/ClimaCore.jl/pull/1696) that consolidates environments.
+Make sure you remove direct dependencies on `CUDA` and `MPI` from the checked `Manifest.toml` files and add instruction to warn your users that they should obtain `CUDA.jl` and `MPI.jl` independently. 
+
+For buildkite, a good strategy might be to consolidate all the environments, as in this [ClimaCore PR](https://github.com/CliMA/ClimaCore.jl/pull/1696), but ask in [#software-team](https://climate-machine.slack.com/archives/C06V1UC0W3W) if you complex/diverse environments in your project.
