@@ -1,5 +1,3 @@
-## Moving to ClimaComms.jl 0.6
-
 Version `0.6` of `ClimaComms.jl` brings an exiciting feature: `CUDA` and `MPI` are now optional. 
 
 There are two main benefits to this:
