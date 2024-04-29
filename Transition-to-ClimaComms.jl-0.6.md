@@ -4,7 +4,7 @@ Version `0.6` of `ClimaComms.jl` brings an exiciting feature: `CUDA` and `MPI` a
 
 There are two main benefits to this:
 1. *Reduced dependency tree for all the downstream dependencies.* Downstream packages no longer have to depend on `CUDA` and `MPI` (and their tens of additional dependencies) to work. This is particularly useful for environments where `CUDA` and `MPI` do not make sense, e.g., on machines without NVidia graphic cards, or GitHub Action runners. This will speed up instantiation and in general prune the dependency tree.
-2. *Established a sense of backend.* `ClimaComms.jl` is intended to provide shared infrastructure to work across different computing environments (e.g. GPUs/CPUs, single-threaded vs multi-threaded) and downstream packages should not have to explicitely call MPI/CUDA/... (for as much as it is reasonable). Moving `CUDA` and `MPI` to extensions reinforces this idea. (For example, in the future, someone might want to add `ROCm` as additional backend.)
+2. *Established a more robust notion of backend.* `ClimaComms.jl` is intended to provide shared infrastructure to work across different computing environments (e.g. GPUs/CPUs, single-threaded vs multi-threaded) and downstream packages should not have to explicitely call MPI/CUDA/... (for as much as it is reasonable). Moving `CUDA` and `MPI` to extensions reinforces this idea. (For example, in the future, someone might want to add `ROCm` as additional backend.)
 
 ### Changes required
 
