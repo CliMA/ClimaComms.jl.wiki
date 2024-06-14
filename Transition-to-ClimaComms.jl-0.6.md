@@ -37,7 +37,7 @@ As mentioned, one of the main reasons to move CUDA and MPI to extensions is to r
 A simple way to use this macro is
 
 ```julia
-@static pkgversion(ClimaComms) && ClimaComms.@import_required_backends
+@static pkgversion(ClimaComms) >= v"0.6" && ClimaComms.@import_required_backends
 ```
 
 > :warning: **IMPORTANT**: The macro `ClimaComms.@import_required_backends` should only be called in driver scripts (e.g. in `tests`). Make sure you know what you are doing if you are adding it to a file in `/src`.
